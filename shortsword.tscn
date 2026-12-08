@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dt62xcy5hcfge"]
+
+[ext_resource type="Script" uid="uid://dafrlc088l1c4" path="res://shortsword.gd" id="1_p04ke"]
+[ext_resource type="Texture2D" uid="uid://bii1vca265him" path="res://assets/temp/Weapons/shortsword.png" id="2_of54x"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_75abu"]
+size = Vector2(24, 8)
+
+[node name="Shortsword" type="Node2D" unique_id=482446482]
+script = ExtResource("1_p04ke")
+
+[node name="Sword" type="Area2D" parent="." unique_id=1300299957]
+position = Vector2(22, 0)
+
+[node name="Shortsword" type="Sprite2D" parent="Sword" unique_id=1887809594]
+rotation = 1.5707964
+texture = ExtResource("2_of54x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sword" unique_id=2145625409]
+position = Vector2(3, 0)
+shape = SubResource("RectangleShape2D_75abu")
+
+[connection signal="area_entered" from="Sword" to="." method="_on_sword_area_entered"]
