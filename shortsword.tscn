@@ -11,6 +11,8 @@ script = ExtResource("1_p04ke")
 
 [node name="Sword" type="Area2D" parent="." unique_id=1300299957]
 position = Vector2(22, 0)
+collision_layer = 0
+collision_mask = 2
 
 [node name="Shortsword" type="Sprite2D" parent="Sword" unique_id=1887809594]
 rotation = 1.5707964
@@ -21,3 +23,4 @@ position = Vector2(3, 0)
 shape = SubResource("RectangleShape2D_75abu")
 
 [connection signal="area_entered" from="Sword" to="." method="_on_sword_area_entered"]
+[connection signal="body_entered" from="Sword" to="." method="_on_sword_body_entered"]

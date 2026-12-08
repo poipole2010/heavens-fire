@@ -1,8 +1,24 @@
 extends CharacterBody2D
 
-@export var player_speed = 400 
+@export var player_speed = 400 # Main speed variable
+var base_health = 100.0
+signal health_depeleted
+
+
 
 func _process(delta):
-	var direction = Input.get_vector("move_left","move_right","move_up","move_down")
-	velocity = direction * player_speed
-	move_and_slide()
+	var direction = Input.get_vector("move_left","move_right","move_up","move_down") # Tracks the player inputs 
+	velocity = direction * player_speed # Variable to make the player move
+	move_and_slide() # Allows the player to move
+	const DAMAGE_RATE = 5.0
+	var overlapping_enemies = %Hurtbox.get_overlapping_bodies()
+	if overlapping_enemies.size() > 0:
+		base_health -= DAMAGE_RATE * overlapping_enemies.size() * delta
+		%ProgressBar.value = base_health
+		if base_health <= 0.0:
+			health_depeleted.emit()
+
+
+func _on_health_depeleted():
+	%Gameover.visible = true
+	get_tree().paused = true

@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://bt7kgbwpj8ka5"]
 
+[ext_resource type="Script" uid="uid://dp4a6rsvr3grq" path="res://game.gd" id="1_7jktm"]
 [ext_resource type="Texture2D" uid="uid://rlhnqvwhae62" path="res://assets/temp/Ground/grass.png" id="1_80nbo"]
 [ext_resource type="PackedScene" uid="uid://d1p0s358sisnb" path="res://player.tscn" id="2_e2o6t"]
-[ext_resource type="Texture2D" uid="uid://cl14l2f61u0iw" path="res://assets/temp/Ground/stone.png" id="3_feb5d"]
+[ext_resource type="PackedScene" uid="uid://byq15b5jg8gqk" path="res://stone.tscn" id="2_fc0e3"]
 [ext_resource type="PackedScene" uid="uid://d2v52mqs1cg7a" path="res://test_enemy.tscn" id="4_fc0e3"]
 
 [node name="Game" type="Node2D" unique_id=263355734]
+script = ExtResource("1_7jktm")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=548023300]
 layer = -5
@@ -17,21 +19,41 @@ position = Vector2(579.49994, 331.25)
 scale = Vector2(36.718746, 21.171873)
 texture = ExtResource("1_80nbo")
 
+[node name="Test_enemy" parent="." unique_id=94515562 instance=ExtResource("4_fc0e3")]
+position = Vector2(532, 189)
+
 [node name="Player" parent="." unique_id=339450924 instance=ExtResource("2_e2o6t")]
 position = Vector2(532, 384)
 
-[node name="Stone" type="Sprite2D" parent="." unique_id=716699110]
-position = Vector2(372.5, 176.5)
-scale = Vector2(1.96875, 2.28125)
-texture = ExtResource("3_feb5d")
+[node name="Stone2" parent="." unique_id=1763529855 instance=ExtResource("2_fc0e3")]
+position = Vector2(830, 419)
 
-[node name="Stone2" type="Sprite2D" parent="." unique_id=1823066708]
-position = Vector2(920, -45)
-texture = ExtResource("3_feb5d")
+[node name="Stone" parent="." unique_id=56512819 instance=ExtResource("2_fc0e3")]
+position = Vector2(481, 291)
 
-[node name="Stone3" type="Sprite2D" parent="." unique_id=1253475878]
-position = Vector2(784, 443)
-texture = ExtResource("3_feb5d")
+[node name="Stone3" parent="." unique_id=859521627 instance=ExtResource("2_fc0e3")]
+position = Vector2(780, 128)
 
-[node name="Test_enemy" parent="." unique_id=94515562 instance=ExtResource("4_fc0e3")]
-position = Vector2(532, 189)
+[node name="Stone4" parent="." unique_id=1204620096 instance=ExtResource("2_fc0e3")]
+position = Vector2(153, 502)
+
+[node name="Gameover" type="CanvasLayer" parent="." unique_id=238211933]
+unique_name_in_owner = true
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="Gameover" unique_id=721348454]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.050980393, 0.050980393, 0.050980393, 0.627451)
+
+[node name="Label" type="Label" parent="Gameover/ColorRect" unique_id=310226938]
+layout_mode = 0
+offset_left = 172.0
+offset_top = 117.0
+offset_right = 897.0
+offset_bottom = 292.0
+theme_override_font_sizes/font_size = 128
+text = "Game over!"
