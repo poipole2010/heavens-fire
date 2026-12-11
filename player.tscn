@@ -10,8 +10,8 @@ size = Vector2(6, 5.5)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vc481"]
 size = Vector2(14, 14)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_75abu"]
-bg_color = Color(0.26263788, 0.71338165, 0, 1)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p8uq1"]
+size = Vector2(14, 14)
 
 [node name="Player" type="CharacterBody2D" unique_id=339450924]
 script = ExtResource("1_onrkg")
@@ -37,12 +37,14 @@ position = Vector2(0, -4)
 shape = SubResource("RectangleShape2D_vc481")
 debug_color = Color(0.9011815, 0.29930192, 0.22633925, 0.41960785)
 
-[node name="ProgressBar" type="ProgressBar" parent="." unique_id=501369421]
+[node name="XPbox" type="Area2D" parent="." unique_id=1319039107]
 unique_name_in_owner = true
-offset_left = -136.0
-offset_top = -71.0
-offset_right = 145.0
-offset_bottom = -44.0
-theme_override_styles/fill = SubResource("StyleBoxFlat_75abu")
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="XPbox" unique_id=2073847173]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_p8uq1")
+debug_color = Color(0.24171096, 0.6289267, 0.29387277, 0.41960785)
 
 [connection signal="health_depeleted" from="." to="." method="_on_health_depeleted"]
+[connection signal="area_entered" from="XPbox" to="." method="_on_x_pbox_area_entered"]

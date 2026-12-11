@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dmku77o8ih2iu"]
+
+[ext_resource type="Script" uid="uid://npiu7wrcu3e0" path="res://xp_crystal.gd" id="1_y8fep"]
+[ext_resource type="Texture2D" uid="uid://tu50jiwfbnj" path="res://assets/temp/Other/xp_crystal.png" id="2_m1e6n"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y8fep"]
+radius = 16.03122
+
+[node name="XPCrystal" type="Area2D" unique_id=1162332781]
+collision_layer = 4
+script = ExtResource("1_y8fep")
+
+[node name="XpCrystal" type="Sprite2D" parent="." unique_id=1220139548]
+texture = ExtResource("2_m1e6n")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1232885614]
+shape = SubResource("CircleShape2D_y8fep")

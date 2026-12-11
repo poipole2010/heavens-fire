@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://l6pj720e1wmm"]
+
+[node name="UpgradeMenu" type="Control" unique_id=1097170313]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 491.0
+offset_bottom = 478.0
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=398051808]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 340.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="ColorRect" unique_id=1100808468]
+layout_mode = 0
+offset_left = 303.0
+offset_top = 15.0
+offset_right = 507.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 22
+text = "Choose an upgrade"
+
+[node name="VSeparator" type="VSeparator" parent="ColorRect" unique_id=277475838]
+layout_mode = 0
+offset_left = 264.0
+offset_top = 62.0
+offset_right = 268.0
+offset_bottom = 477.0
+
+[node name="VSeparator2" type="VSeparator" parent="ColorRect" unique_id=1256754441]
+layout_mode = 0
+offset_left = 545.0
+offset_top = 62.0
+offset_right = 549.0
+offset_bottom = 477.0
+
+[node name="UpgradeA" type="Control" parent="ColorRect" unique_id=1095423798]
+anchors_preset = 0
+offset_left = 552.0
+offset_top = 61.0
+offset_right = 824.0
+offset_bottom = 472.0
+
+[node name="UpgradeB" type="Control" parent="ColorRect" unique_id=1743265427]
+anchors_preset = 0
+offset_left = 277.0
+offset_top = 61.0
+offset_right = 541.0
+offset_bottom = 472.0
+
+[node name="UpgradeC" type="Control" parent="ColorRect" unique_id=1785921664]
+anchors_preset = 0
+offset_left = 6.0
+offset_top = 61.0
+offset_right = 261.0
+offset_bottom = 474.0
