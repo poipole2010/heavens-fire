@@ -4,6 +4,7 @@ var enemy_health = 3
 var base_damage = 5
 
 func _physics_process(delta):
+	%Enemy_anim.play("hunting")
 	var direction = global_position.direction_to(player.global_position) # Tracks the player's position
 	velocity = direction * 100 
 	move_and_slide() # Makes the enemy move

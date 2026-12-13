@@ -7,6 +7,7 @@
 size = Vector2(31, 8)
 
 [node name="Shortsword" type="Node2D" unique_id=482446482]
+position = Vector2(4, 0)
 script = ExtResource("1_p04ke")
 
 [node name="Sword" type="Area2D" parent="." unique_id=1300299957]

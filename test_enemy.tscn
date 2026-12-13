@@ -1,20 +1,44 @@
 [gd_scene format=3 uid="uid://d2v52mqs1cg7a"]
 
-[ext_resource type="Texture2D" uid="uid://dyxfl8qsfun26" path="res://assets/temp/Enemies/enemy1.png" id="1_ghv5c"]
 [ext_resource type="Script" uid="uid://b4cey0t6ugtl2" path="res://test_enemy.gd" id="1_yikbh"]
+[ext_resource type="Texture2D" uid="uid://c3eugylptqal8" path="res://assets/Enemies/eye.png" id="2_yikbh"]
+[ext_resource type="Texture2D" uid="uid://47odfkmmqscq" path="res://assets/Enemies/eye2.png" id="3_x4eh8"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_iajr3"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_yikbh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_x4eh8")
+}],
+"loop": 1,
+"name": &"hunting",
+"speed": 5.0
+}]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_p8uq1"]
-radius = 6.0827627
+radius = 20.024984
 
 [node name="Test_enemy" type="CharacterBody2D" unique_id=94515562]
 collision_layer = 2
 script = ExtResource("1_yikbh")
 
-[node name="Enemy1" type="Sprite2D" parent="." unique_id=926209728]
-texture = ExtResource("1_ghv5c")
+[node name="Enemy_anim" type="AnimatedSprite2D" parent="." unique_id=584003769]
+unique_name_in_owner = true
+scale = Vector2(0.07925, 0.07925)
+sprite_frames = SubResource("SpriteFrames_iajr3")
+animation = &"hunting"
+frame_progress = 0.7143868
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1190044657]
-position = Vector2(-1, -2)
+position = Vector2(0, -4)
 shape = SubResource("CircleShape2D_p8uq1")
 
 [node name="PosTracker" type="Node2D" parent="." unique_id=1808741708]

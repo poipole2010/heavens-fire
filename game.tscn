@@ -1,18 +1,27 @@
 [gd_scene format=3 uid="uid://bt7kgbwpj8ka5"]
 
 [ext_resource type="Texture2D" uid="uid://rlhnqvwhae62" path="res://assets/temp/Ground/grass.png" id="1_80nbo"]
+[ext_resource type="Script" uid="uid://dp4a6rsvr3grq" path="res://game.gd" id="1_ryrav"]
 [ext_resource type="PackedScene" uid="uid://d1p0s358sisnb" path="res://player.tscn" id="2_e2o6t"]
 [ext_resource type="PackedScene" uid="uid://byq15b5jg8gqk" path="res://stone.tscn" id="2_fc0e3"]
 [ext_resource type="PackedScene" uid="uid://d2v52mqs1cg7a" path="res://test_enemy.tscn" id="4_fc0e3"]
-[ext_resource type="Texture2D" uid="uid://vf3h0wsq5ixb" path="res://assets/Powerups/Full_image/Damage_Card.png" id="5_7jktm"]
+[ext_resource type="PackedScene" uid="uid://ckyi7rjr7r1rf" path="res://select_upgrade.tscn" id="5_7jktm"]
+[ext_resource type="AudioStream" uid="uid://cwcthfb50wuvx" path="res://assets/Audio/Fighting_Track.ogg" id="7_eow3j"]
+
+[sub_resource type="Curve2D" id="Curve2D_7jktm"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 1144, 58, 0, 0, 0, 0, 1135, 732, 0, 0, 0, 0, -69, 737, 0, 0, 0, 0, -69, 56, 0, 0, 0, 0, 1144, 58)
+}
+point_count = 5
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7jktm"]
 bg_color = Color(0.3377224, 0.73511165, 0, 1)
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7jktm"]
-texture = ExtResource("5_7jktm")
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ryrav"]
+bg_color = Color(0, 0, 0, 0.46666667)
 
 [node name="Game" type="Node2D" unique_id=263355734]
+script = ExtResource("1_ryrav")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=548023300]
 layer = -5
@@ -26,6 +35,21 @@ texture = ExtResource("1_80nbo")
 
 [node name="Player" parent="." unique_id=339450924 instance=ExtResource("2_e2o6t")]
 position = Vector2(532, 384)
+
+[node name="Soundtrack" type="AudioStreamPlayer2D" parent="Player" unique_id=969483957]
+unique_name_in_owner = true
+position = Vector2(-532, -384)
+stream = ExtResource("7_eow3j")
+
+[node name="Path2D" type="Path2D" parent="Player" unique_id=1452437819]
+position = Vector2(-532, -384)
+curve = SubResource("Curve2D_7jktm")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Player/Path2D" unique_id=183290580]
+unique_name_in_owner = true
+position = Vector2(1143.9989, 58.08496)
+rotation = 1.5841486
+progress = 0.15
 
 [node name="Test_enemy" parent="." unique_id=94515562 instance=ExtResource("4_fc0e3")]
 position = Vector2(532, 189)
@@ -41,6 +65,33 @@ position = Vector2(780, 128)
 
 [node name="Stone4" parent="." unique_id=1204620096 instance=ExtResource("2_fc0e3")]
 position = Vector2(153, 502)
+
+[node name="Stone5" parent="." unique_id=1647039341 instance=ExtResource("2_fc0e3")]
+position = Vector2(715, 588)
+
+[node name="Stone6" parent="." unique_id=1359542053 instance=ExtResource("2_fc0e3")]
+position = Vector2(109, 182)
+
+[node name="Stone7" parent="." unique_id=645619982 instance=ExtResource("2_fc0e3")]
+position = Vector2(1127, 285)
+
+[node name="Stone8" parent="." unique_id=1002991195 instance=ExtResource("2_fc0e3")]
+position = Vector2(1103, -69)
+
+[node name="Stone9" parent="." unique_id=241087194 instance=ExtResource("2_fc0e3")]
+position = Vector2(370, 96)
+
+[node name="Stone10" parent="." unique_id=1093938172 instance=ExtResource("2_fc0e3")]
+position = Vector2(392, 617)
+
+[node name="Stone11" parent="." unique_id=712787033 instance=ExtResource("2_fc0e3")]
+position = Vector2(8, 338)
+
+[node name="Upgrade_ui" type="CanvasLayer" parent="." unique_id=204250712]
+unique_name_in_owner = true
+visible = false
+
+[node name="Select_upgrade" parent="Upgrade_ui" unique_id=574589120 instance=ExtResource("5_7jktm")]
 
 [node name="Gameover" type="CanvasLayer" parent="." unique_id=238211933]
 unique_name_in_owner = true
@@ -80,41 +131,19 @@ offset_top = 21.0
 offset_right = 1074.0
 offset_bottom = 57.0
 
-[node name="Upgrade_ui" type="CanvasLayer" parent="." unique_id=204250712]
-visible = false
+[node name="Levelpopup" type="Label" parent="HUD" unique_id=1342265826]
+unique_name_in_owner = true
+offset_left = 911.0
+offset_top = 21.0
+offset_right = 945.0
+offset_bottom = 63.0
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_ryrav")
+text = "11"
 
-[node name="Select_upgrade" type="Control" parent="Upgrade_ui" unique_id=469418736]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="Timer" type="Timer" parent="." unique_id=349062637]
+wait_time = 0.8
+autostart = true
 
-[node name="ColorRect" type="ColorRect" parent="Upgrade_ui/Select_upgrade" unique_id=475746619]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 0.4)
-
-[node name="HBoxContainer" type="HBoxContainer" parent="Upgrade_ui/Select_upgrade" unique_id=2033389047]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -63.0
-offset_top = -94.0
-offset_right = 64.0
-offset_bottom = 79.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Panel" type="Panel" parent="Upgrade_ui/Select_upgrade/HBoxContainer" unique_id=1695664253]
-custom_minimum_size = Vector2(150, 200)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_7jktm")
+[connection signal="hide_upgrade_menu" from="Upgrade_ui/Select_upgrade" to="Player" method="_on_select_upgrade_hide_upgrade_menu"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

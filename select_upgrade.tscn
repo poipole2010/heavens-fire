@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://ckyi7rjr7r1rf"]
+
+[ext_resource type="Script" uid="uid://by055ea7lx1mi" path="res://select_upgrade.gd" id="1_53pb2"]
+[ext_resource type="PackedScene" uid="uid://dhgr546pdlvh5" path="res://card.tscn" id="1_wjm20"]
+[ext_resource type="Texture2D" uid="uid://vf3h0wsq5ixb" path="res://assets/Powerups/Full_image/Damage_Card.png" id="2_qo8fj"]
+[ext_resource type="Texture2D" uid="uid://ds413rk2eya2a" path="res://assets/Powerups/Full_image/Fire_ball_Card.png" id="3_53pb2"]
+[ext_resource type="Texture2D" uid="uid://dw08g0lc87npm" path="res://assets/Powerups/Full_image/Gun_Card.png" id="4_d7myr"]
+
+[node name="Select_upgrade" type="Control" unique_id=574589120]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_53pb2")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=520328271]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.4)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=863045230]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -306.0
+offset_top = -100.0
+offset_right = 306.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card_1" parent="HBoxContainer" unique_id=1492670274 instance=ExtResource("1_wjm20")]
+layout_mode = 2
+card = ExtResource("2_qo8fj")
+
+[node name="Card_2" parent="HBoxContainer" unique_id=477096069 instance=ExtResource("1_wjm20")]
+layout_mode = 2
+upgrade = 1
+card = ExtResource("3_53pb2")
+
+[node name="Card_3" parent="HBoxContainer" unique_id=1465268726 instance=ExtResource("1_wjm20")]
+layout_mode = 2
+upgrade = 3
+card = ExtResource("4_d7myr")
+
+[node name="Card_4" parent="HBoxContainer" unique_id=1576066767 instance=ExtResource("1_wjm20")]
+layout_mode = 2
+upgrade = 2
+card = ExtResource("4_d7myr")
+
+[node name="Control" type="Label" parent="." unique_id=2109691249]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -112.0
+offset_top = 109.0
+offset_right = 112.0
+offset_bottom = 149.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 26
+text = "Select an upgrade"
